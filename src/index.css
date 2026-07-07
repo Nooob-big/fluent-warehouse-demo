@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.62rem;
+  --background: oklch(0.982 0.012 235);
+  --foreground: oklch(0.225 0.026 248);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.225 0.026 248);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.225 0.026 248);
+  --primary: oklch(0.55 0.19 254);
+  --primary-foreground: oklch(0.99 0.006 255);
+  --secondary: oklch(0.94 0.026 232);
+  --secondary-foreground: oklch(0.29 0.04 247);
+  --muted: oklch(0.942 0.018 236);
+  --muted-foreground: oklch(0.49 0.038 246);
+  --accent: oklch(0.916 0.04 224);
+  --accent-foreground: oklch(0.26 0.05 246);
+  --destructive: oklch(0.58 0.2 27);
+  --border: oklch(0.88 0.028 235);
+  --input: oklch(0.88 0.028 235);
+  --ring: oklch(0.67 0.16 240);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(0, 120, 212, 0.2), transparent 30%),
+    radial-gradient(circle at 82% 8%, rgba(57, 186, 246, 0.22), transparent 32%),
+    linear-gradient(135deg, #f7fbff 0%, #eef7ff 38%, #f8fbff 100%);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--foreground);
+  font-family: "Segoe UI Variable", "Aptos", "Microsoft YaHei UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.fluent-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.66), rgba(237, 247, 255, 0.42)),
+    radial-gradient(circle at 18% 22%, rgba(0, 95, 184, 0.16), transparent 25%),
+    radial-gradient(circle at 80% 14%, rgba(74, 194, 255, 0.2), transparent 28%),
+    linear-gradient(145deg, #f8fbff 0%, #eff7ff 42%, #fbfdff 100%);
+}
+
+.fluent-shell::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  content: "";
+  background-image:
+    linear-gradient(rgba(0, 103, 192, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 103, 192, 0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), transparent 72%);
+}
+
+.fluent-shell::after {
+  position: absolute;
+  inset: 18px;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+}
+
+.acrylic {
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(245, 251, 255, 0.58)),
+    rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 24px 64px rgba(31, 41, 55, 0.1);
+  backdrop-filter: blur(22px) saturate(1.28);
+}
+
+.sidebar-frost {
+  border-right: 1px solid rgba(255, 255, 255, 0.72);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(241, 249, 255, 0.55)),
+    rgba(255, 255, 255, 0.58);
+  box-shadow: inset -1px 0 rgba(0, 103, 192, 0.05);
+  backdrop-filter: blur(26px) saturate(1.2);
+}
+
+.metric-spark {
+  background:
+    linear-gradient(90deg, rgba(0, 103, 192, 0.9), rgba(54, 181, 255, 0.92)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent);
+}
+
+.warehouse-image {
+  background-image:
+    linear-gradient(180deg, rgba(2, 20, 42, 0.06), rgba(2, 20, 42, 0.28)),
+    url("/warehouse-preview.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.scan-line {
+  animation: scan 2.7s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translateY(116px);
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
